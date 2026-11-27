@@ -13,7 +13,7 @@ Personal basketball auction game hosted as a static site. Source of truth: this 
 Open Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save.
 Expected URL: https://markymarknof.github.io/Full-court-gm/
 
-CPU mode is local; online rooms use PeerJS public signaling and WebRTC data channels, with the host validating all moves. Keep both screens open. There is no game-state server or Vercel dependency in this version, but certain networks may prevent direct peer connectivity. The old server-backed Vercel game remains a fallback and has not been modified. Do not assume real two-phone connectivity has been verified.
+CPU mode is local; private rooms and public matchmaking use PeerJS public signaling and WebRTC data channels, with the host validating all moves. Matchmaking uses one temporary rendezvous ID per mode and a random room per paired game; cancel or automatically time out after two minutes. After a series both players can vote for a rematch. Keep both screens open. No Supabase database, Vercel backend or paid hosting is required; some networks may prevent peer connectivity. There is no authoritative global online-player count. Real two-phone connectivity still needs verification. The old Vercel deployment is no longer used.
 
 ## Tests
 Run `node tests/regression.cjs` using Node.js 22+. Tests exercise rules, authorization, revision checks, reconnect state and 500 complete randomized draft/finals simulations. Browser-to-browser networking is not covered by this unit test.
