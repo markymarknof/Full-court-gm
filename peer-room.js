@@ -1,6 +1,6 @@
 // PeerJS signaling and host-authoritative game state. No Vercel backend.
 let peerRoom=null,peerGeneration=0;
-const peerPrefix="fcgm-auction-v3-";
+const peerPrefix="fcgm-auction-v4-";
 const randomCode=(n,alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789")=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>alphabet[x%alphabet.length]).join("");
 const cloneRoom=x=>JSON.parse(JSON.stringify(x));
 function roomError(message,status=503){return Object.assign(new Error(message),{status})}
