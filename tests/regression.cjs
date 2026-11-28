@@ -1,8 +1,8 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path"),{webcrypto}=require("node:crypto");
 const root=path.resolve(__dirname,"..");const load=n=>fs.readFileSync(path.join(root,n),"utf8");
 const ctx=vm.createContext({crypto:webcrypto,console,setTimeout,clearTimeout});
-for(const file of ["players.js","engine.js","peer-room.js","app.js"])new vm.Script(load(file),{filename:file});
-vm.runInContext(load("players.js")+load("engine.js")+load("peer-room.js"),ctx);
+for(const file of ["players.js","player-history.js","engine.js","peer-room.js","app.js"])new vm.Script(load(file),{filename:file});
+vm.runInContext(load("players.js")+load("player-history.js")+load("engine.js")+load("peer-room.js"),ctx);
 const {E,P,newRoom,hostOperation}=vm.runInContext("({E,P,newRoom,hostOperation})",ctx);
 assert.equal(P.filter(p=>p[20]==="current").length,311);assert.equal(P.filter(p=>p[20]==="alltime").length,363);
 for(const pool of ["current","alltime"]){const data=P.filter(p=>p[20]===pool);assert(data.every(p=>p[2]>=(pool==="current"?75:85)));assert.equal(new Set(data.map(p=>p[0])).size,data.length)}
