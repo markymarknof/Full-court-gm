@@ -91,3 +91,6 @@ table{font-variant-numeric:tabular-nums}.search-ring{border-color:#283441;border
 @media(min-width:520px){.collection-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.category-tile .art-layer{height:85px}.poolpick button.mode-tile{min-height:166px}.poolpick button.mode-tile:nth-child(-n+2){min-height:190px}.mode-tile:nth-child(-n+2) .mode-art{max-height:125px}}
 @media(max-width:360px){main{padding:6px 8px 18px}.poolpick{gap:5px}.poolpick button.mode-tile{min-height:130px}.mode-tile strong{font-size:15px}.mode-tile small{font-size:9px}.lotgrid .card img{height:120px}.gradecell b{font-size:21px}.collection-grid{gap:5px}.category-tile b{font-size:12px}.roulette-category .art-layer{flex-basis:68px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* Shared coaching clock */
+.coach-clock-wrap{display:flex;align-items:center;gap:7px;min-width:0}.coach-clock-wrap small{font-size:10px;line-height:1.15;text-align:right}.coachclock{font-size:21px;min-width:48px;padding:3px 6px;line-height:1.1;flex-shrink:0}.coachclock.urgent{color:#ff8d7d;border-color:#e36e5e}.coachbar{margin:4px 0 8px;height:3px}.coachbar i{transition:width .2s linear}.coach-head strong{font-size:13px}.coach-clock-wrap:has(.coachclock.urgent) small{color:#e5b5a4}
