@@ -2,7 +2,7 @@
 // A temporary peer ID per pool elects one waiting manager. A separate random
 // private room is created only after a second manager requests a match.
 let mm=null,mmSeq=0;
-const MM_PREFIX="fcgm-match-v3-";
+const MM_PREFIX="fcgm-match-v4-";
 const MM_TIMEOUT=120000;
 function mmActive(q){return mm===q&&q.id===mmSeq}
 function mmClose(q){clearTimeout(q.timer);clearTimeout(q.retry);clearTimeout(q.offerTimer);clearTimeout(q.cycleTimer);try{q.link?.close()}catch{}try{q.peer?.destroy()}catch{}q.link=null;q.peer=null}
