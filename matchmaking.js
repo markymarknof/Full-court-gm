@@ -2,14 +2,14 @@
 // A temporary peer ID per pool elects one waiting manager. A separate random
 // private room is created only after a second manager requests a match.
 let mm=null,mmSeq=0;
-const MM_PREFIX="fcgm-match-v1-";
+const MM_PREFIX="fcgm-match-v2-";
 const MM_TIMEOUT=120000;
 function mmActive(q){return mm===q&&q.id===mmSeq}
 function mmClose(q){clearTimeout(q.timer);clearTimeout(q.retry);clearTimeout(q.offerTimer);clearTimeout(q.cycleTimer);try{q.link?.close()}catch{}try{q.peer?.destroy()}catch{}q.link=null;q.peer=null}
 function stopMatchmaking(){mmSeq++;const q=mm;mm=null;if(q)mmClose(q)}
 function mmStatus(q,msg){if(!mmActive(q))return;status=msg;render()}
 function mmFail(q,msg){if(!mmActive(q))return;stopMatchmaking();closePeerRoom();mode="";display="menu";status=msg;render()}
-function matchView(){app.innerHTML=panel('<div class="label gold">ONLINE MATCHMAKING</div><div class="search-ring" aria-hidden="true"></div><h1 style="text-align:center">Finding an opponent</h1><p class="pooltag">'+(chosenPool==="alltime"?"ALL-TIME LEGENDS · 85+":"CURRENT NBA · 75+")+'</p><p role="status" aria-live="polite">'+esc(status)+'</p><p class="smallnote">Keep this page open. You will enter the auction automatically when another manager selects the same player pool. Search expires after two minutes.</p>'+button("CANCEL SEARCH","home","","wide"))}
+function matchView(){app.innerHTML=panel('<div class="label gold">ONLINE MATCHMAKING</div><div class="search-ring" aria-hidden="true"></div><h1 style="text-align:center">Finding an opponent</h1><p class="pooltag">'+esc(modeLabel(chosenPool))+'</p><p role="status" aria-live="polite">'+esc(status)+'</p><p class="smallnote">Keep this page open. You will enter the auction automatically when another manager selects the same game mode. Search expires after two minutes.</p>'+button("CANCEL SEARCH","home","","wide"))}
 function startMatchmaking(){stopMatchmaking();closePeerRoom();sessionEpoch++;clearTimeout(pollTimer);s=null;room="";roomToken="";version=-1;onlineError=false;busy=false;mode="search";display="match";status="Connecting to matchmaking…";render();if(typeof Peer==="undefined"){display="menu";mode="";status="Matchmaking service unavailable. Try again or play CPU.";render();return}
 const q={id:mmSeq,pool:chosenPool,started:Date.now(),peer:null,link:null,offering:false,timer:null,retry:null,offerTimer:null,cycleTimer:null};mm=q;q.timer=setTimeout(()=>mmFail(q,"No opponent found in two minutes. Try again or play CPU."),MM_TIMEOUT);mmClaim(q)}
 function mmRetry(q,msg){if(!mmActive(q))return;clearTimeout(q.retry);clearTimeout(q.offerTimer);clearTimeout(q.cycleTimer);const oldPeer=q.peer,oldLink=q.link;q.peer=null;q.link=null;q.offering=false;try{oldLink?.close()}catch{}try{oldPeer?.destroy()}catch{}closePeerRoom();mmStatus(q,msg||"Still searching for an opponent…");q.retry=setTimeout(()=>mmClaim(q),1200+Math.random()*1800)}
