@@ -1,12 +1,12 @@
 // PeerJS signaling and host-authoritative game state. No Vercel backend.
 let peerRoom=null,peerGeneration=0;
-const peerPrefix="fcgm-auction-v2-";
+const peerPrefix="fcgm-auction-v3-";
 const randomCode=(n,alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789")=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>alphabet[x%alphabet.length]).join("");
 const cloneRoom=x=>JSON.parse(JSON.stringify(x));
 function roomError(message,status=503){return Object.assign(new Error(message),{status})}
 function closePeerRoom(){peerGeneration++;let r=peerRoom;peerRoom=null;if(r){for(const x of r.pending.values()){clearTimeout(x.timer);x.reject(roomError("Room closed"))}r.pending.clear();try{r.conn?.close()}catch{}try{r.peer?.destroy()}catch{}}}
 function newRoom(host,code){closePeerRoom();const r={host,code,peer:null,conn:null,game:null,guestToken:"",hostToken:randomCode(24),name:"",pool:"current",pending:new Map(),seq:0,generation:peerGeneration,connecting:null,paused:null};peerRoom=r;return r}
-function snapshot(r,i,extra={}){return {room:r.code,token:i===0?r.hostToken:r.guestToken,me:i,joined:!!r.game,s:r.game?cloneRoom(r.game):null,version:r.game?r.game.rev+1:0,serverNow:Date.now(),...extra}}
+function snapshot(r,i,extra={}){return {room:r.code,token:i===0?r.hostToken:r.guestToken,me:i,joined:!!r.game,s:r.game?E.publicState(r.game):null,version:r.game?r.game.rev+1:0,serverNow:Date.now(),...extra}}
 function pausePeer(r){if(r.game?.phase==="auction"&&r.paused===null)r.paused=Math.max(0,r.game.deadline-Date.now())}
 function resumePeer(r){if(r.paused!==null&&r.game?.phase==="auction"){r.game.deadline=Date.now()+Math.max(1000,r.paused);r.game.rev++}r.paused=null}
 function hostOperation(r,i,b){if(peerRoom!==r)throw roomError("Room closed",410);if(b.op==="join"){if(i!==1)throw roomError("Invalid join",400);if(r.guestToken&&b.token!==r.guestToken)throw roomError("Room already has two managers",403);if(!r.game){r.guestToken=randomCode(32);r.game=E.start(r.name,String(b.name||"Guest").slice(0,22),Date.now(),r.pool)}resumePeer(r);return snapshot(r,1)}
